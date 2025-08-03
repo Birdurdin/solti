@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Solit Mine - Telegram Bot Oyunu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5336437731293143"
+         crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>SOLIT MINE</h1>
+            <p>Renkleri patlat ve Solit kazan!</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="left-column">
+                <!-- Ana Ekran -->
+                <div class="screen active" id="home-screen">
+                    <div class="balance-card">
+                        <div class="balance-item">
+                            <div class="balance-label">Bakiye</div>
+                            <div class="balance-value" id="balance">0.00000000 SOLIT</div>
+                        </div>
+                        <div class="balance-item">
+                            <div class="balance-label">Madencilik Hızı</div>
+                            <div class="balance-value" id="mining-rate">0.000034234 SOLIT/s</div>
+                        </div>
+                    </div>
+                    
+                    <div class="user-id-card">
+                        <div class="user-id-info">
+                            <div class="user-id-icon">
+                                <i class="fas fa-fingerprint"></i>
+                            </div>
+                            <div class="user-id-details">
+                                <h3>Kullanıcı ID</h3>
+                                <p id="user-id">Yükleniyor...</p>
+                            </div>
+                        </div>
+                        <button class="copy-button" id="copy-id">Kopyala</button>
+                    </div>
+                    
+                    <div id="no-lives-container" style="display: none;">
+                        <div class="no-lives-message">
+                            <i class="fas fa-heart-broken"></i>
+                            Tüm canlarınız bitti! Canlarınız geri gelene kadar bekleyin.
+                        </div>
+                    </div>
+                    
+                    <div class="game-area" id="game-area">
+                        <div class="game-header">
+                            <div class="game-title">
+                                <i class="fas fa-fire"></i> Renk Patlatma
+                            </div>
+                            <div class="lives-container" id="lives-container">
+                                <div class="life" id="life-1"><i class="fas fa-heart"></i></div>
+                                <div class="life" id="life-2"><i class="fas fa-heart"></i></div>
+                                <div class="life" id="life-3"><i class="fas fa-heart"></i></div>
+                            </div>
+                        </div>
+                        <div class="honeycomb-grid" id="honeycomb-grid">
+                            <!-- 64 hücre JavaScript ile oluşturulacak -->
+                        </div>
+                        <div class="game-score">
+                            <i class="fas fa-coins"></i> Oyun Skoru: <span id="game-score">0</span> SOLIT
+                        </div>
+                    </div>
+                    
+                    <div class="data-sync-status">
+                        <div class="sync-indicator"></div>
+                        <span>Veriler her dakika senkronize ediliyor</span>
+                    </div>
+                </div>
+                
+                <!-- Madencilik Ekranı -->
+                <div class="screen" id="mining-screen">
+                    <div class="balance-card">
+                        <div class="balance-item">
+                            <div class="balance-label">Bakiye</div>
+                            <div class="balance-value" id="balance-mining">0.00000000 SOLIT</div>
+                        </div>
+                        <div class="balance-item">
+                            <div class="balance-label">Madencilik Hızı</div>
+                            <div class="balance-value" id="mining-rate-mining">0.000034234 SOLIT/s</div>
+                        </div>
+                    </div>
+                    
+                    <div class="user-id-card">
+                        <div class="user-id-info">
+                            <div class="user-id-icon">
+                                <i class="fas fa-fingerprint"></i>
+                            </div>
+                            <div class="user-id-details">
+                                <h3>Kullanıcı ID</h3>
+                                <p id="user-id-mining">Yükleniyor...</p>
+                            </div>
+                        </div>
+                        <button class="copy-button" id="copy-id-mining">Kopyala</button>
+                    </div>
+                    
+                    <div class="mining-devices" id="mining-devices">
+                        <!-- Madencilik cihazları JavaScript ile oluşturulacak -->
+                    </div>
+                    
+                    <div class="data-sync-status">
+                        <div class="sync-indicator"></div>
+                        <span>Veriler her dakika senkronize ediliyor</span>
+                    </div>
+                </div>
+                
+                <!-- Ayarlar Ekranı -->
+                <div class="screen" id="settings-screen">
+                    <div class="user-id-card">
+                        <div class="user-id-info">
+                            <div class="user-id-icon">
+                                <i class="fas fa-fingerprint"></i>
+                            </div>
+                            <div class="user-id-details">
+                                <h3>Kullanıcı ID</h3>
+                                <p id="user-id-settings">Yükleniyor...</p>
+                            </div>
+                        </div>
+                        <button class="copy-button" id="copy-id-settings">Kopyala</button>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <div class="settings-title">
+                            <i class="fas fa-wallet"></i> Cüzdan
+                        </div>
+                        <div class="wallet-status">
+                            <div class="wallet-info">
+                                <div class="wallet-icon">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <div class="wallet-details">
+                                    <h3 id="wallet-name">Bağlı Değil</h3>
+                                    <p id="wallet-address">Cüzdan bağlayın</p>
+                                </div>
+                            </div>
+                            <button class="connect-button" id="connect-wallet">Bağla</button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <div class="settings-title">
+                            <i class="fas fa-cog"></i> Oyun Ayarları
+                        </div>
+                        <ul class="settings-list">
+                            <li class="settings-item">
+                                <div class="settings-label">
+                                    <i class="fas fa-volume-up"></i> Ses Efektleri
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="sound-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </li>
+                            <li class="settings-item">
+                                <div class="settings-label">
+                                    <i class="fas fa-bell"></i> Bildirimler
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="notification-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </li>
+                            <li class="settings-item">
+                                <div class="settings-label">
+                                    <i class="fas fa-sync-alt"></i> Otomatik Senkronizasyon
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="sync-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <div class="settings-title">
+                            <i class="fas fa-info-circle"></i> Hakkında
+                        </div>
+                        <p style="font-size: 0.9rem; color: #94a3b8; line-height: 1.5;">
+                            Solit Mine, renkleri patlatarak Solit token kazandığınız bir mobil oyundur. Madencilik cihazları satın alarak kazancınızı artırabilirsiniz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-column">
+                <div class="nav-button active" id="home-nav">
+                    <i class="fas fa-home"></i>
+                    <span>Ana</span>
+                </div>
+                <div class="nav-button" id="mining-nav">
+                    <i class="fas fa-hammer"></i>
+                    <span>Kazanç</span>
+                </div>
+                <div class="nav-button" id="settings-nav">
+                    <i class="fas fa-cog"></i>
+                    <span>Ayar</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- AdMob Banner Reklam -->
+        <div class="ad-banner-container">
+            <ins class="adsbygoogle"
+                 style="display:block; width:100%; height:60px;"
+                 data-ad-client="ca-pub-5336437731293143"
+                 data-ad-slot="2019733995"
+                 data-ad-format="horizontal"
+                 data-full-width-responsive="true"></ins>
+        </div>
+    </div>
+    
+    <div class="interstitial-ad" id="interstitial-ad">
+        <div class="ad-content">
+            <h3>Reklam Yükleniyor...</h3>
+            <p>Lütfen bekleyin</p>
+            <button class="ad-close" id="close-ad" disabled>Reklamı Geç</button>
+        </div>
+    </div>
+    
+    <div class="wallet-modal" id="wallet-modal">
+        <div class="wallet-content">
+            <h2 class="wallet-title">Cüzdan Bağla</h2>
+            <p>Bir borsa seçerek cüzdanınızı bağlayın</p>
+            <div class="exchange-list">
+                <button class="exchange-button" data-exchange="Binance">
+                    <i class="fab fa-bitcoin"></i> Binance
+                </button>
+                <button class="exchange-button" data-exchange="Kucoin">
+                    <i class="fas fa-coins"></i> Kucoin
+                </button>
+                <button class="exchange-button" data-exchange="Bitget">
+                    <i class="fas fa-chart-line"></i> Bitget
+                </button>
+                <button class="exchange-button" data-exchange="Bybit">
+                    <i class="fas fa-exchange-alt"></i> Bybit
+                </button>
+                <button class="exchange-button" data-exchange="Getio">
+                    <i class="fas fa-wallet"></i> Getio
+                </button>
+                <button class="exchange-button" data-exchange="Mexc">
+                    <i class="fas fa-rocket"></i> Mexc
+                </button>
+            </div>
+            <button class="close-wallet" id="close-wallet">Kapat</button>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
